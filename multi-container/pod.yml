@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: multi-container
+spec:
+  containers:
+  - name: busybox
+    image: busybox
+    ports:
+    - containerPort: 80
+    env: 
+    - name: FIRSTNAME
+      value: "Prite"
+    command: ['sh', '-c', 'echo app is running && sleep 3600']
+  initContainers:
+  - name: "init-service"
+    image: busybox
+    command: ['sh', '-c']
+    args: ['until nslookup nginx-service.default.svc.cluster.local; do echo "Looking for service nginx-service"; sleep 2; done;']

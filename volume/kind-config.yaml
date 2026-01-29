@@ -1,0 +1,9 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: kind-prite
+nodes:
+- role: control-plane
+  image: kindest/node:v1.29.0@sha256:fa56d6b2b8c4c30a54e7c093d0094c49c8f75c7875b1fb6d0c072893a670d97b
+networking:
+  apiServerAddress: "127.0.0.1"
+  apiServerPort: 6443

@@ -1,0 +1,24 @@
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: high-priority
+value: 1000
+globalDefault: false
+description: "This priority class should be used for high priority pod only."
+---
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: low-priority
+value: 10
+globalDefault: true
+description: "This priority class should be used for low priority pods only."
+--- 
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: high-non-disruptive
+value: 10000
+globalDefault: false
+preemptionPolicy: Never
+description: "This priority class should be used for non disruptive high priority pods only."

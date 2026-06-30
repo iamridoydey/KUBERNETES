@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pyapp
+spec:
+  containers:
+  - name: pyapp
+    image: iamridoydey/pyapp:1.0.0
+    imagePullPolicy: Always
+    ports:
+    - containerPort: 5000

@@ -1,0 +1,19 @@
+- op: replace
+  path: /spec/template/spec/containers/0/image
+  value: nginx:latest
+- op: add
+  path: /spec/template/spec/initContainers
+  value:
+    - name: init-nginx
+      image: busybox:1.28
+      command:
+        - sh
+        - -c
+        - >
+          until nslookup nginx-svc-dev.${POD_NAMESPACE}.svc.cluster.local;
+          do echo waiting for nginx-svc-dev; sleep 2; done
+      env:
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace

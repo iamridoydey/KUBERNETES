@@ -1,0 +1,9 @@
+apiVersion: op.iamridoydey.com/v1
+kind: BackupPolicy
+metadata:
+  name: mongodb-backup
+  namespace: default 
+spec:
+  schedule: "* 1 * * * *" #Everyday at 1 AM
+  retentionDays: 7
+  targetPvc: mongodb-pvc

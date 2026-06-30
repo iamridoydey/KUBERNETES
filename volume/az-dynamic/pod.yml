@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mongodb
+spec:
+  containers:
+    - name: mongodb
+      image: mongo:latest
+      ports:
+        - containerPort: 27017
+      volumeMounts:
+        - name: azure-pvc
+          mountPath: "/data/db"
+  volumes:
+    - name: azure-pvc
+      persistentVolumeClaim:
+        claimName: mongodb-pvc

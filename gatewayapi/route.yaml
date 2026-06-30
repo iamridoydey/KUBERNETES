@@ -1,0 +1,65 @@
+# iPhone route: matches /iphone prefix and sends traffic to iphone-svc
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: iphone-routes
+  namespace: app-store
+spec:
+  parentRefs:                 # Which Gateway and listener to attach to
+    - name: gateway           # Gateway name
+      namespace: nginx-gateway
+      sectionName: http       # Listener name from Gateway spec
+  rules:                      # Routing rules
+    - matches:
+        - path:
+            type: PathPrefix  # Match any path starting with /iphone
+            value: /iphone
+        - path: 
+            type: PathPrefix
+            value: /itemp
+      backendRefs:
+        - name: iphone-svc    # Service to send traffic to
+          port: 80
+---
+
+# Android route: matches /android prefix and sends traffic to android-svc
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: android-routes
+  namespace: app-store
+spec:
+  parentRefs:
+    - name: gateway
+      namespace: nginx-gateway
+      sectionName: http
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /android
+      backendRefs:
+        - name: android-svc
+          port: 80
+
+---
+
+# Desktop route: matches "/" (default) and sends traffic to desktop-svc
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: desktop-routes
+  namespace: app-store
+spec:
+  parentRefs:
+    - name: gateway
+      namespace: nginx-gateway
+      sectionName: http
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /             # Default route; matches anything not caught earlier
+      backendRefs:
+        - name: desktop-svc
+          port: 80
